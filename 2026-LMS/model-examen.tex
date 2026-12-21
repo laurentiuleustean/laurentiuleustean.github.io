@@ -1,0 +1,466 @@
+\documentclass[12pt]{article}
+
+
+
+\input{macros-sem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.multipart,decorations.markings}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily, mathescape=true, keepspaces=true, columns=fixed, showstringspaces=false}
+
+\parindent0pt
+\setlength{\parskip}{3pt}
+
+\usepackage{needspace}
+\newenvironment{prob}{\par\Needspace{11\baselineskip}}{\par}
+
+\newcommand{\probex}{\stepcounter{uebno}{\vspace{0.5cm}\noindent \bf (P\arabic{uebno}) }}
+
+\newcommand{\nec}{\square}
+\newcommand{\pos}{\Diamond}
+
+\newcommand{\solution}[1]{\begin{proof}#1\end{proof}}
+\newcommand{\bm}{\boldmath}
+
+\usepackage{comment}
+\includecomment{leansol}
+
+\renewcommand{\solution}[1]{}
+\excludecomment{leansol}
+\renewcommand{\boxtimes}{\Box}
+
+
+\begin{document}
+
+
+\setcounter{uebno}{0}
+\renewcommand{\beschreibung}{Exam}
+
+\renewcommand{\veranstaltung}{{\footnotesize Logic for Multiagent Systems}}
+\renewcommand{\phi}{\varphi}
+\newsavebox{\tema}
+\savebox{\tema}{\raisebox{-11pt}{\parbox[t]{8cm}{\bf {\footnotesize FMI, Master SAL}\\ \veranstaltung}}}
+\renewcommand{\titel}{
+\usebox{\tema}
+\bigskip
+\vspace{2mm}
+\begin{center}
+{\Large \bf Exam}
+
+
+ \end{center} \vspace{5mm}
+}
+
+
+\titel
+
+\thispagestyle{empty}
+
+
+\pagenumbering{arabic}
+\vspace{-1cm}
+\begin{flushleft}
+{
+\textbf{Last name: \underline{\hspace{5cm}}}
+
+\vspace{.4cm}
+\textbf{First name: \underline{\hspace{4.6cm}}}
+
+\vspace{.4cm}
+\textbf{Group: \underline{\hspace{5.4cm}}}
+
+}
+\end{flushleft}
+
+\vspace{.2cm}
+
+\section*{Part I. Open-ended problems}
+
+
+\begin{prob}
+\probex[1 point] 
+Let $p,q\in PROP$. Verify if the following formulas  are valid  in the class of all frames for $ML_0$:
+\be
+\item $\square (p\si q) \ra (\square p \si \square q)$;
+\item $\square  p\ra p$.
+\ee
+\solution{
+\be
+\item The answer is YES. Let $\cF=(W,R)$ be an arbitrary frame, $w$  a state in $\cF$ and $\cM=(\cF,V)$ be a model based on $\cF$.
+Assume that $\cM, w  \Vdash  \square (p\si q)$. Then  for all $v\in W$,  $Rwv$ implies $\cM, v  \Vdash p \si q$, hence
+\bce 
+(*) \quad for all $v\in W$,  $Rwv$ implies
+($\cM,  v  \Vdash p$ and $\cM, v  \Vdash q$).  
+\ece
+Let us show now that $\cM, w \Vdash \square p \si \square q$. 
+
+Let $v\in W$ be such that $Rwv$. By (*), we get that $\cM, v \Vdash p$ and $\cM, v  \Vdash q$. Thus, $\cM, w \Vdash \square p$ and $\cM, w \Vdash \square q$, so 
+$\cM, w \Vdash \square p \si \square q$. 
+
+
+\item  The answer is NO (it is valid in the class of  reflexive frames).  Let $\cM_0=(W_0, R_0, V_0)$, where 
+\[W_0=\{a,b\}, \quad R_0 =\{(a,b)\}, \quad V_0(p)=\{b\}.\]
+Then $\cM_0, a \Vdash  \square p$,  since  $R_0ab$ and $\cM_0, b \Vdash p$. 
+On the other hand,  $\cM_0, a \not\Vdash p$.
+\ee
+}
+\end{prob}
+
+\begin{prob}
+\probex[1 point] 
+Prove the following  for any formulas $\vp,\psi$ of $ML_0$:
+\be
+\item $\vdash_{\bm{K}}  \square \vp \ra (\square \psi \ra \square  \vp)$;
+\item  $\vdash_{\bm{K}}  \psi \to \vp$ implies  $\vdash_{\bm{K}} \lozenge \square \psi \to \lozenge \square\vp$.
+\ee
+\solution{
+\be
+\item
+We have that  
+
+\bt{lll}
+(1) & $\vdash_{\bm{K}} \vp \to (\psi \to \vp)$ & (A1) \text{ and  }  (TAUT)\\
+(2) & $\vdash_{\bm{K}}  \square \vp \to  \square(\psi \to \vp)$ & Example 2.43: (1)\\
+(3) & $\vdash_{\bm{K}} \square(\psi \to \vp) \to (\square \psi \ra \square  \vp)$ & (K) \\
+(4) & $\vdash_{\bm{K}}  \square \vp \ra (\square \psi \ra \square  \vp)$ &  Proposition 2.39: (2), (3)
+\et
+
+\item We have that 
+
+\bt{lll}
+(1) & $\vdash_{\bm{K}} \psi \to \vp$ & hypothesis\\
+(2) & $\vdash_{\bm{K}}  \square  \psi \ra \square \vp$ & Example 2.43: (1)\\
+(3) & $\vdash_{\bm{K}}\lozenge  \square  \psi \ra \lozenge \square \vp$ & Example 2.44: (2)
+\et
+\ee
+}
+\end{prob}
+
+
+\probex[1 point] 
+\be
+\item Let $\cM_c$ be the model describing the simple card game. Prove that  
+$\cM_c, (A,B) \models 1A \si 2B$.
+\item Let  $\cM_m$ be the model for the muddy children puzzle with $n = 3$. 
+Prove that  $\cM, (1, 0, 1) \Vdash K_1\neg p_2$.
+\ee
+
+\solution{
+\be
+\item  We have that 
+
+\bt{lll}
+$\cM_c, (A,B) \models 1A \si 2B$ & iff & $\cM_c, (A,B) \models 1A$ and  $M_c, (A,B) \models 2B$ \\
+&iff &  $ (A,B)\in V(1A)$ and $ (A,B)\in V(2B)$,
+\et
+
+which is true.
+\item  We have that \\
+
+\bt{lll}
+$\cM, (1, 0, 1) \Vdash K_1\neg p_2$ & iff & $\cM, (1, 0, 1) \Vdash \neg p_2$  and  $\cM, (0, 0, 1) \Vdash \neg p_2$  \\
+& iff & $\cM, (1, 0, 1) \not \Vdash  p_2$  and  $\cM, (0, 0, 1)  \not \Vdash p_2$ \\
+& iff & $(1, 0, 1) \not\in V(p_2)$ and $(0, 0, 1) \not\in V(p_2)$,
+\et
+
+which is true.
+\ee}
+
+\begin{prob}
+\probex[1 point]
+Let $\Lambda$   be a normal logic and $\Gamma$,  $\Delta$ be $\Lambda$-consistent sets of formulas of $\Lambda$ such that
+\be
+\item $\Gamma\se\Delta$;
+\item for any formula $\vp$,  we have that  $\vp \in \Gamma$ or $\neg\vp \in \Gamma$.
+\ee
+Prove that $\Gamma=\Delta$.
+
+\solution{
+We have to prove that $\Delta \se \Gamma$. Let $\psi \in \Delta$. By (ii), we have that  $\psi \in \Gamma$ or $\neg \psi \in \Gamma$. Assume that $\neg \psi \in \Gamma$. 
+Then, by (i),  we get that  $\neg \psi \in \Delta$. 
+Since $\psi \in \Delta$ too, it follows that  $\Delta$ is $\Lambda$-inconsistent. Contradiction!
+}
+\end{prob}
+
+
+\section*{Part II. Open-ended lab problems}
+
+\begin{prob}
+\probex[1 point]
+Consider the following definition of a datatype representing the natural numbers.
+\begin{lstlisting}
+inductive Nat where
+  | zero : Nat
+  | succ : Nat $\to$ Nat
+\end{lstlisting}
+Define a function \texttt{pred : Nat $\to$ Nat} which computes the predecessor of a number, with \texttt{pred zero} equal to \texttt{zero}.
+The function must be implemented only using pattern matching and recursion on the constructors \texttt{zero} and \texttt{succ},
+without any built-in numbers, operations or functions of Lean, such as \texttt{+} or \texttt{-}.
+
+\Needspace{4\baselineskip}
+\textbf{Example:}
+\begin{center}
+\texttt{pred 3 = 2},\quad \texttt{pred 1 = 0},\quad \texttt{pred 0 = 0}
+\end{center}
+
+\begin{leansol}
+\Needspace{8\baselineskip}\smallskip\noindent\textbf{Solution:}
+\begin{lstlisting}
+def pred : Nat $\to$ Nat
+  | zero => zero
+  | succ n => n
+\end{lstlisting}
+\end{leansol}
+
+\end{prob}
+
+\begin{prob}
+\probex[2 points]
+Consider the logical system defined as follows.
+For any nonempty set $A$ of agents and any set $PROP$ of atomic propositions, the formulas are defined inductively as follows:
+every $p \in PROP$ is a formula, and if $\varphi$ and $\psi$ are formulas, $a \in A$ and $G \subseteq A$ is a finite nonempty set, then
+$(\neg\varphi)$, $(\varphi \to \psi)$, $(\Box_a\varphi)$ and $(E_G\,\varphi)$ are formulas.
+A model is a tuple $\mathcal{M} = (W, \{R_a \mid a \in A\}, V)$, where $W$ is a nonempty set, $R_a \subseteq W \times W$ is a binary relation on $W$ for every $a \in A$,
+and $V : PROP \to \mathcal{P}(W)$ assigns to every atomic proposition the set of states where it is true.
+For a model $\mathcal{M}$ and a state $w \in W$, the satisfaction relation is defined as follows:
+\begin{align*}
+&\mathcal{M}, w \Vdash p \text{ if and only if } w \in V(p),\\
+&\mathcal{M}, w \Vdash \neg\varphi \text{ if and only if } \mathcal{M}, w \nVdash \varphi,\\
+&\mathcal{M}, w \Vdash \varphi \to \psi \text{ if and only if } \mathcal{M}, w \Vdash \varphi \text{ implies } \mathcal{M}, w \Vdash \psi,\\
+&\mathcal{M}, w \Vdash \Box_a\varphi \text{ if and only if for every } v \in W, (w, v) \in R_a \text{ implies } \mathcal{M}, v \Vdash \varphi,\\
+&\mathcal{M}, w \Vdash E_G\,\varphi \text{ if and only if for every } a \in G \text{ and every } v \in W,\\
+&\qquad (w, v) \in R_a \text{ implies } \mathcal{M}, v \Vdash \varphi.
+\end{align*}
+The logic $S4_A$ is the smallest set of formulas that contains all instances of propositional tautologies and, for every agent $a$, all instances of the formulas
+\begin{align*}
+&\Box_a(\varphi \to \psi) \to (\Box_a\varphi \to \Box_a\psi),\\
+&\Box_a\varphi \to \varphi,\\
+&\Box_a\varphi \to \Box_a\Box_a\varphi,
+\end{align*}
+and that is closed under modus ponens and under generalization: if $\varphi$ belongs to $S4_A$, then $\Box_a\varphi$ belongs to $S4_A$ for every $a \in A$.
+\begin{enumerate}
+\item[(a)] (0.5 points) Define in Lean the type of formulas.
+\item[(b)] (0.75 points) Define in Lean the type of models and the satisfaction relation $\mathcal{M}, w \Vdash \varphi$.
+\item[(c)] (0.75 points) Assuming that you already have available a predicate \texttt{IsTautology} on formulas, which holds exactly for the instances of propositional tautologies, define in Lean the predicate $\vdash_{S4_A} \varphi$.
+\end{enumerate}
+
+\begin{leansol}
+\Needspace{8\baselineskip}\smallskip\noindent\textbf{Solution:}
+\begin{lstlisting}
+inductive MForm (Ag : Type) where
+  | var : String $\to$ MForm Ag
+  | neg : MForm Ag $\to$ MForm Ag
+  | imp : MForm Ag $\to$ MForm Ag $\to$ MForm Ag
+  | box : Ag $\to$ MForm Ag $\to$ MForm Ag
+  | everybody : List Ag $\to$ MForm Ag $\to$ MForm Ag
+
+open MForm
+
+structure MModel (Ag : Type) where
+  W : Type
+  R : Ag $\to$ W $\to$ W $\to$ Prop
+  V : String $\to$ W $\to$ Prop
+
+def msat {Ag : Type} (M : MModel Ag) : MForm Ag $\to$ M.W $\to$ Prop
+  | .var x, w => M.V x w
+  | .neg p, w => $\neg$ msat M p w
+  | .imp p q, w => msat M p w $\to$ msat M q w
+  | .box a p, w => $\forall$ v, M.R a w v $\to$ msat M p v
+  | .everybody G p, w => $\forall$ a $\in$ G, $\forall$ v, M.R a w v $\to$ msat M p v
+
+variable {Ag : Type} (IsTautology : MForm Ag $\to$ Prop)
+
+inductive MProv : MForm Ag $\to$ Prop where
+  | tautology {p} : IsTautology p $\to$ MProv p
+  | modusPonens {p q} : MProv p $\to$ MProv (imp p q) $\to$ MProv q
+  | K {a p q} : MProv (imp (box a (imp p q)) (imp (box a p) (box a q)))
+  | T {a p} : MProv (imp (box a p) p)
+  | four {a p} : MProv (imp (box a p) (box a (box a p)))
+  | necessitation {a p} : MProv p $\to$ MProv (box a p)
+\end{lstlisting}
+\end{leansol}
+
+\end{prob}
+
+
+\Needspace{22\baselineskip}
+\section*{Part III. Multiple-choice problems}
+
+\begin{prob}
+\probex[0.5 points; 2 correct answers]
+Consider the following model $\mathcal{M}$ with $PROP = \{p, q, r\}$.
+
+\begin{center}
+\begin{tikzpicture}[>={To[length=3mm,width=3mm]}, line width=1.2pt, every label/.style={font=\small}]
+  \foreach \x/\n/\a in {0/1/{q}, 2.2/2/{p,q}, 4.4/3/{p,q}, 6.6/4/{q}, 8.8/5/{q}}
+    \node[circle, fill, inner sep=1.2pt, label=above:{$\a$}, label=below:{$w_\n$}] (w\n) at (\x,0) {};
+  \draw[->] (w1) -- (w2);
+  \draw[->] (w2) -- (w3);
+  \draw[->] (w3) -- (w4);
+  \draw[->] (w4) -- (w5);
+\end{tikzpicture}
+\end{center}
+
+Which of the following statements are true?
+
+\vspace{0.25cm}
+$\boxtimes$ A: $\mathcal{M}, w_2 \Vdash \nec\nec\neg p$
+
+$\Box$ B: $\mathcal{M}, w_3 \Vdash \pos p$
+
+$\Box$ C: $\mathcal{M} \Vdash \pos q$
+
+$\boxtimes$ D: $\mathcal{M}, w_5 \Vdash \nec r$
+
+$\Box$ E: $\mathcal{M} \Vdash p \to \pos p$
+\end{prob}
+
+\begin{prob}
+\probex[0.5 points; 1 correct answer]
+Consider the model $\mathcal{M}=(W,\mathcal{K}_1,\mathcal{K}_2,V)$ for epistemic logic represented as follows:
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=25mm,
+  state/.style={circle split, draw, inner sep=2pt, minimum size=9mm}]
+  \node[state] (s) at (2.2,2.2) {$s$ \nodepart{lower} $p$};
+  \node[state] (t) at (0,0) {$t$ \nodepart{lower} $\phantom{p}$};
+  \node[state] (u) at (4.4,0) {$u$ \nodepart{lower} $p$};
+  \draw[<->] (s) -- node[above left]{$1$} (t);
+  \draw[<->] (s) -- node[above right]{$2$} (u);
+  \path (s) edge[->, loop above] node[above]{$1,2$} (s)
+        (t) edge[->, loop left] node[left]{$1,2$} (t)
+        (u) edge[->, loop right] node[right]{$1,2$} (u);
+\end{tikzpicture}
+\end{center}
+
+Which of the following statements are true?
+
+\vspace{0.25cm}
+$\Box$ A: $\mathcal{M}, t \Vdash K_1 \neg p$
+
+$\boxtimes$ B: $\mathcal{M}, s \Vdash K_2\, p \wedge \neg K_1\, p$
+
+$\Box$ C: $\mathcal{M}, s \Vdash K_1 K_2\, p$
+
+$\Box$ D: $\mathcal{M}, s \Vdash K_1 p \vee K_1 \neg p$
+
+$\Box$ E: $\mathcal{M}, u \Vdash K_1\, p \wedge \neg K_2\, p$
+\end{prob}
+
+\begin{prob}
+\probex[0.5 points; 2 correct answers]
+Let $\Lambda$ be a normal modal logic. For every formula $\psi$ we define the set of formulas
+\begin{equation*}
+    \Gamma_\psi = \{\varphi \in \mathit{Form} \mid \,\, \vdash_\Lambda \psi \to \varphi\}.
+\end{equation*}
+Which of the following statements are true?
+
+\vspace{0.25cm}
+$\boxtimes$ A: $\Gamma_\bot$ is the set of all formulas.
+
+$\Box$ B: For all formulas $\psi, \chi$, $\Gamma_{\psi \wedge \chi} = \Gamma_\psi \cup \Gamma_\chi$.
+
+$\Box$ C: For all formulas $\psi, \chi$, if $\vdash_\Lambda \psi \to \chi$, then $\Gamma_\psi \subseteq \Gamma_\chi$.
+
+$\Box$ D: For all formulas $\psi$, $\Gamma_{\nec\psi} \subseteq \Gamma_\psi$.
+
+$\boxtimes$ E: For all formulas $\psi, \chi$, $\Gamma_\psi = \Gamma_\chi$ if and only if $\vdash_\Lambda \psi \leftrightarrow \chi$.
+\end{prob}
+
+
+
+\begin{prob}
+\probex[0.5 points; 2 correct answers]
+For every class $\mathcal{S}$ of frames we define the set of formulas
+\begin{equation*}
+    \Lambda_{\mathcal{S}} = \{\varphi \mid \mathcal{F} \Vdash \varphi \text{ for every frame } \mathcal{F} \in \mathcal{S}\}.
+\end{equation*}
+Let $\mathcal{S}$ and $\mathcal{S}'$ be classes of frames. Which of the following statements are true?
+
+\vspace{0.25cm}
+$\boxtimes$ A: $\Lambda_{\mathcal{S} \cup \mathcal{S}'} = \Lambda_{\mathcal{S}} \cap \Lambda_{\mathcal{S}'}$
+
+$\Box$ B: $\Lambda_{\mathcal{S} \cap \mathcal{S}'} = \Lambda_{\mathcal{S}} \cup \Lambda_{\mathcal{S}'}$
+
+$\Box$ C: If $\mathcal{S} \subseteq \mathcal{S}'$, then $\Lambda_{\mathcal{S}} \subseteq \Lambda_{\mathcal{S}'}$.
+
+$\Box$ D: $\Lambda_{\mathcal{S}} \subseteq \Lambda_{\mathcal{S}'}$ or $\Lambda_{\mathcal{S}'} \subseteq \Lambda_{\mathcal{S}}$
+
+$\boxtimes$ E: If $\mathcal{S}$ is nonempty, then $\bot \notin \Lambda_{\mathcal{S}}$.
+\end{prob}
+
+
+
+\begin{prob}
+\probex[0.5 points; 1 correct answer]
+Let $Ag = \{1, 2, 3\}$, $G = \{1, 2\}$ and $p$ an atomic proposition, and consider the multimodal language $\mathrm{ML}^{CD}_{Ag}$.
+Which of the following formulas are true in every model $\mathcal{M} = (W, \mathcal{K}_1, \mathcal{K}_2, \mathcal{K}_3, V)$, where $\mathcal{K}_1, \mathcal{K}_2, \mathcal{K}_3$ are equivalence relations?
+
+\vspace{0.25cm}
+$\Box$ A: $E_G\, p \to E_G E_G\, p$
+
+$\boxtimes$ B: $E_G E_G\, p \to E_G\, p$
+
+$\Box$ C: $E_G\, p \vee E_G \neg p$
+
+$\Box$ D: $K_1\, p \to E_G\, p$
+
+$\Box$ E: $C_G\, p \to K_3\, p$
+\end{prob}
+
+
+
+\begin{prob}
+\probex[0.5 points; 1 correct answer]
+Let $\mathcal{I}_{bt}$ be the interpreted system of the bit-transmission problem.
+Which of the following statements are true?
+
+\vspace{0.25cm}
+$\Box$ A: $\mathcal{I}_{bt} \models K_R (\mathit{bit} = 0) \vee K_R (\mathit{bit} = 1)$
+
+$\Box$ B: $\mathcal{I}_{bt} \models \mathit{recbit} \to \mathit{recack}$
+
+$\boxtimes$ C: $\mathcal{I}_{bt} \models (\mathit{bit} = 0) \to K_S (\mathit{bit} = 0)$
+
+$\Box$ D: $\mathcal{I}_{bt} \models K_S\, \mathit{recbit}$
+
+$\Box$ E: $\mathcal{I}_{bt} \models \mathit{recbit} \to K_S\, \mathit{recbit}$
+\end{prob}
+
+\begin{prob}
+\probex[0.5 points; 2 correct answers]
+Let $\alpha$ be a type, let $p, q : \alpha \to \mathrm{Prop}$ be predicates on $\alpha$ and let $r : \alpha \to \alpha \to \mathrm{Prop}$ be a binary relation on $\alpha$. The type $\alpha$ may be empty.
+Which of the following statements can be proved in Lean?
+
+\vspace{0.25cm}
+$\Box$ A: $\exists x,\ (p\,x \to \forall y,\ p\,y)$
+
+$\boxtimes$ B: \texttt{Nonempty $\alpha$} $\to$ $\exists x,\ (p\,x \to \forall y,\ p\,y)$
+
+$\boxtimes$ C: $\neg(\forall x,\ p\,x) \to \exists x,\ \neg p\,x$
+
+$\Box$ D: $(\forall y,\ \exists x,\ r\,x\,y) \to \exists x,\ \forall y,\ r\,x\,y$
+
+$\Box$ E: $((\exists x,\ p\,x) \wedge (\exists x,\ q\,x)) \to \exists x,\ (p\,x \wedge q\,x)$
+\end{prob}
+
+
+
+\begin{prob}
+\probex[0.5 points; 1 correct answer]
+Let $p, q, r : \mathrm{Prop}$ be propositions. Which of the following statements can be proved in Lean?
+
+\vspace{0.25cm}
+$\Box$ A: $(p \to q) \to (q \to p)$
+
+$\Box$ B: $(p \to q) \to (\neg p \to \neg q)$
+
+$\boxtimes$ C: $(p \to q) \to ((q \to r) \to (p \to r))$
+
+$\Box$ D: $(p \to r) \to ((p \vee q) \to r)$
+
+$\Box$ E: $(p \to q) \to p$
+\end{prob}
+
+
+\end{document}
